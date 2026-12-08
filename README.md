@@ -22,22 +22,22 @@ This project demonstrates practical full-stack development skills, including:
 ### Task Management
 
 - **Create Tasks:** Add new tasks with a title and priority.
-- **View Tasks:** Retrieve and display all available tasks.
-- **Complete Tasks:** Mark tasks as completed or incomplete using checkboxes.
+- **View Tasks:** Retrieve and display available tasks.
+- **Complete Tasks:** Mark tasks as completed or incomplete.
 - **Delete Tasks:** Remove tasks from the task list.
 - **Task Filtering:** Filter tasks by All, Active, and Completed.
 - **Remaining Tasks Counter:** Display the number of incomplete tasks.
-- **Priority Management:** Assign Low, Medium, or High priority to tasks.
+- **Priority Management:** Assign Low, Medium, or High priority.
 - **Empty State:** Display a helpful message when no tasks are available.
 
 ### API Features
 
 - RESTful API endpoints for task management.
-- Support for retrieving all tasks and individual tasks.
-- Support for creating, updating, and deleting tasks.
+- Retrieve all tasks and individual tasks.
+- Create, update, and delete tasks.
 - Input validation with descriptive error messages.
-- Proper HTTP status codes.
-- Handling of invalid requests and nonexistent task IDs.
+- Appropriate HTTP status codes.
+- Handle invalid requests and nonexistent task IDs.
 
 ## 3. Technology Stack
 
@@ -99,13 +99,10 @@ task-tracker-app/
 │   ├── src/
 │   │   ├── controllers/
 │   │   │   └── taskController.js
-│   │   │
 │   │   ├── routes/
 │   │   │   └── taskRoutes.js
-│   │   │
 │   │   ├── data/
 │   │   │   └── tasks.js
-│   │   │
 │   │   └── app.js
 │   │
 │   ├── server.js
@@ -120,13 +117,13 @@ task-tracker-app/
 
 ## 5. Prerequisites
 
-Before running the application, make sure you have installed:
+Before running the application, install:
 
 - Node.js (v18 or higher recommended)
 - npm (v9 or higher recommended)
 - Git
 
-You can check your installed versions:
+Check your installed versions:
 
 ```bash
 node -v
@@ -139,7 +136,7 @@ git --version
 Clone the repository:
 
 ```bash
-git clone https://github.com/htet-nandar-linn/task-tracker-app.git
+git clone https://github.com/htet-nandar-winn/task-tracker-app.git
 ```
 
 Navigate to the project directory:
@@ -157,7 +154,7 @@ npm install
 
 ### Step 2: Install Frontend Dependencies
 
-Open another terminal and navigate to the client directory:
+Open another terminal:
 
 ```bash
 cd client
@@ -174,15 +171,13 @@ If environment configuration is required, create a `.env` file inside the `serve
 PORT=3001
 ```
 
-The application uses temporary in-memory task storage. Task data is reset when the backend server restarts.
+Task data is temporary and will reset whenever the backend server restarts.
 
 ## 8. Running the Application
 
-Both the backend and frontend must run simultaneously in separate terminals.
+The frontend and backend must run simultaneously in separate terminals.
 
 ### Start the Backend Server
-
-Open the first terminal:
 
 ```bash
 cd server
@@ -203,7 +198,7 @@ http://localhost:3001
 
 ### Start the Frontend Application
 
-Open a second terminal:
+In another terminal:
 
 ```bash
 cd client
@@ -218,7 +213,7 @@ http://localhost:5173
 
 Open the frontend URL in your browser to use the Task Tracker application.
 
-**Note:** The commands and ports should match the actual scripts and configuration in your `server/package.json`, `client/package.json`, and backend source files.
+**Note:** Confirm the commands and ports against the actual project configuration.
 
 ## 9. API Endpoint Documentation
 
@@ -227,8 +222,6 @@ Base URL:
 ```text
 http://localhost:3001/api/tasks
 ```
-
-The application provides the following REST API endpoints.
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -246,8 +239,8 @@ Retrieve all tasks.
 
 Optional query parameters:
 
-- `status=active` - Retrieve incomplete tasks.
-- `status=completed` - Retrieve completed tasks.
+- `status=active` – Retrieve incomplete tasks.
+- `status=completed` – Retrieve completed tasks.
 
 Example:
 
@@ -269,11 +262,9 @@ GET /api/tasks?status=active
 ]
 ```
 
-An invalid status value returns `400 Bad Request`.
-
 ### 9.2 GET /api/tasks/:id
 
-Retrieve an individual task by its ID.
+Retrieve an individual task by ID.
 
 Example:
 
@@ -293,7 +284,7 @@ GET /api/tasks/task-1
 }
 ```
 
-If the task does not exist, the API returns `404 Not Found`.
+Returns `404 Not Found` if the task does not exist.
 
 ### 9.3 POST /api/tasks
 
@@ -328,13 +319,11 @@ Validation rules:
 }
 ```
 
-Invalid input returns `400 Bad Request`.
-
 ### 9.4 PATCH /api/tasks/:id
 
 Update an existing task.
 
-The API supports partial updates of:
+Supported fields:
 
 - `title`
 - `completed`
@@ -360,15 +349,9 @@ The API supports partial updates of:
 }
 ```
 
-The API returns:
-
-- `200 OK` when the task is successfully updated.
-- `400 Bad Request` when the input is invalid.
-- `404 Not Found` when the task does not exist.
-
 ### 9.5 DELETE /api/tasks/:id
 
-Delete an existing task by ID.
+Delete an existing task.
 
 Example:
 
@@ -378,13 +361,13 @@ DELETE /api/tasks/task-1
 
 **Response: 204 No Content**
 
-The API returns an empty response body when deletion is successful.
+Returns an empty response body when deletion is successful.
 
-If the task does not exist, it returns `404 Not Found`.
+Returns `404 Not Found` if the task does not exist.
 
 ## 10. Input Validation and Error Handling
 
-The backend validates incoming requests to ensure that task data follows the required format.
+The backend validates incoming requests to ensure task data follows the required format.
 
 | Field | Validation Rule |
 |---|---|
@@ -405,10 +388,6 @@ The backend validates incoming requests to ensure that task data follows the req
 
 ### Error Response Format
 
-API errors use a JSON response with a descriptive message.
-
-Example:
-
 ```json
 {
   "message": "Task not found"
@@ -417,23 +396,17 @@ Example:
 
 ## 11. Assumptions and Trade-offs
 
-The following decisions were made to keep the application simple and aligned with the coding test requirements.
-
 ### In-Memory Storage
 
 Tasks are stored in a JavaScript array in the backend.
 
 - No database is required.
 - Data is available while the backend is running.
-- All task data is lost when the backend restarts.
-
-This approach follows the assignment requirement, which permits in-memory or JSON file storage.
+- Task data is lost when the backend restarts.
 
 ### Single-User Application
 
-Authentication and authorization are not implemented.
-
-All users access the same task collection.
+Authentication and authorization are not implemented. All users access the same task collection.
 
 ### No Persistent Storage
 
@@ -441,7 +414,7 @@ The application does not currently use a database. Persistent storage could be i
 
 ### Concurrent Modifications
 
-The application does not implement advanced concurrency control for simultaneous task modifications.
+Advanced concurrency control for simultaneous task modifications is not implemented.
 
 ## 12. Known Limitations
 
@@ -451,45 +424,53 @@ The application does not implement advanced concurrency control for simultaneous
 - No task categories or tags.
 - No due dates or due-date filtering.
 - No task search functionality.
-- No automated backend testing suite.
 
 ## 13. Future Improvements
 
-With more development time, the application could be enhanced with the following features:
-
 1. **Database Integration:** Introduce PostgreSQL, MySQL, or MongoDB for persistent task storage.
 2. **User Authentication:** Implement JWT-based authentication and user-specific task management.
-3. **Task Editing:** Add an interface for editing existing task titles and priorities.
+3. **Task Editing:** Add an interface for editing task titles and priorities.
 4. **Due Dates:** Support task deadlines and due-date filtering.
 5. **Search Functionality:** Allow users to search tasks by title.
-6. **Unit and Integration Testing:** Add automated tests for API endpoints and React components.
-7. **Docker Integration:** Containerize the frontend and backend for easier deployment.
+6. **Automated Testing:** Add unit and integration tests for API endpoints and React components.
+7. **Docker Integration:** Containerize the frontend and backend.
 8. **API Documentation:** Add Swagger/OpenAPI documentation.
-9. **Pagination:** Support efficient task retrieval when the task collection grows.
+9. **Pagination:** Support efficient task retrieval as the collection grows.
 10. **Accessibility:** Improve keyboard navigation, semantic HTML, and accessibility support.
 
-## 14. Git and Version Control
+## 14. Testing
+
+The project includes an API testing script:
+
+```bash
+node test-api.mjs
+```
+
+Use the script to verify the API behavior against the running backend.
+
+## 15. Git and Version Control
 
 The project is maintained using Git and hosted on GitHub.
 
-**Repository:**  
-https://github.com/htet-nandar-linn/task-tracker-app
+**Repository:**
 
-Git was used to track project development and manage source code changes.
+https://github.com/htet-nandar-winn/task-tracker-app
+
+Git is used to track development progress and manage source code changes.
 
 The repository includes the application source code, documentation, and project configuration files.
 
-## 15. Author
+## 16. Author
 
-**Htet Nandar Linn**
+**Htet Nandar Winn**
 
 Full-Stack Developer
 
-- GitHub: https://github.com/htet-nandar-linn
-- Portfolio: https://htet-nandar-linn.github.io/my-portfolio/
+- GitHub: https://github.com/htet-nandar-winn
+- Portfolio: https://htet-nandar-winn.github.io/my-portfolio/
 
 ---
 
-**Project:** Junior Developer Code Test — React & Node.js
+**Project:** Junior Developer Code Test – React.js & Node.js
 
 **Application:** Full-Stack Task Tracker
